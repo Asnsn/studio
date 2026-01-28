@@ -9,23 +9,36 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Wrench } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
-const statusTranslations: Record<"Online" | "Offline" | "Maintenance", string> = {
+const statusTranslations: Record<"Online" | "Offline" | "Manutenção", string> = {
   Online: 'Online',
   Offline: 'Offline',
-  Maintenance: 'Manutenção',
+  Manutenção: 'Manutenção',
 };
 
 export default function EquipmentPage() {
 
-  const getStatusVariant = (status: 'Online' | 'Offline' | 'Maintenance') => {
+  if (equipments.length === 0) {
+    return (
+        <Alert>
+            <Wrench className="h-4 w-4" />
+            <AlertTitle>Nenhum Equipamento</AlertTitle>
+            <AlertDescription>
+                Não há equipamentos cadastrados ainda. A funcionalidade para adicionar equipamentos será implementada em breve.
+            </AlertDescription>
+        </Alert>
+    )
+  }
+
+  const getStatusVariant = (status: 'Online' | 'Offline' | 'Manutenção') => {
     switch (status) {
       case 'Online':
         return 'default';
       case 'Offline':
         return 'destructive';
-      case 'Maintenance':
+      case 'Manutenção':
         return 'secondary';
     }
   };

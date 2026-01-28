@@ -3,9 +3,9 @@ import { Ticket, Wrench, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { tickets, equipments } from '@/lib/data';
 
 export function OverviewCards() {
-  const openTickets = tickets.filter(t => t.status === 'Open' || t.status === 'In Progress').length;
+  const openTickets = tickets.filter(t => t.status === 'Aberto' || t.status === 'Em Progresso').length;
   const equipmentOnline = equipments.filter(e => e.status === 'Online').length;
-  const urgentIssues = tickets.filter(t => t.priority === 'Urgent' && t.status !== 'Closed').length;
+  const urgentIssues = tickets.filter(t => t.priority === 'Urgente' && t.status !== 'Fechado').length;
   const resolvedToday = 0; // Placeholder for more complex logic
 
   const stats = [
