@@ -11,14 +11,12 @@ import {
   LayoutDashboard,
   Ticket,
   Wrench,
-  FileText,
 } from 'lucide-react';
 
 const navItems = [
   { href: '/', label: 'Painel', icon: LayoutDashboard },
   { href: '/tickets', label: 'Tickets', icon: Ticket },
   { href: '/equipment', label: 'Equipamentos', icon: Wrench },
-  { href: '/service-orders', label: 'Ordens de Serviço', icon: FileText },
 ];
 
 export function SidebarNav() {

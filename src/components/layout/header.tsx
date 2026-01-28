@@ -21,7 +21,6 @@ function getPageTitle(pathname: string): string {
   if (pathname === '/') return 'Painel';
   if (pathname.startsWith('/tickets')) return 'Tickets';
   if (pathname.startsWith('/equipment')) return 'Equipamentos';
-  if (pathname.startsWith('/service-orders')) return 'Ordens de Serviço';
   return 'Painel';
 }
 
