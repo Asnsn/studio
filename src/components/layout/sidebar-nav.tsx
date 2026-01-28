@@ -15,10 +15,10 @@ import {
 } from 'lucide-react';
 
 const navItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/', label: 'Painel', icon: LayoutDashboard },
   { href: '/tickets', label: 'Tickets', icon: Ticket },
-  { href: '/equipment', label: 'Equipment', icon: Wrench },
-  { href: '/service-orders', label: 'Service Orders', icon: FileText },
+  { href: '/equipment', label: 'Equipamentos', icon: Wrench },
+  { href: '/service-orders', label: 'Ordens de Serviço', icon: FileText },
 ];
 
 export function SidebarNav() {

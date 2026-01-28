@@ -11,6 +11,12 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
 
+const statusTranslations: Record<"Online" | "Offline" | "Maintenance", string> = {
+  Online: 'Online',
+  Offline: 'Offline',
+  Maintenance: 'Manutenção',
+};
+
 export default function EquipmentPage() {
 
   const getStatusVariant = (status: 'Online' | 'Offline' | 'Maintenance') => {
@@ -43,9 +49,9 @@ export default function EquipmentPage() {
             <p className="text-sm text-muted-foreground">{equipment.type}</p>
           </CardContent>
           <CardFooter className="flex justify-between bg-muted/50 p-4">
-             <Badge variant={getStatusVariant(equipment.status)}>{equipment.status}</Badge>
+             <Badge variant={getStatusVariant(equipment.status)}>{statusTranslations[equipment.status]}</Badge>
             <Link href={`/equipment/${equipment.id}`} className="flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-              Details <ArrowRight className="h-4 w-4" />
+              Detalhes <ArrowRight className="h-4 w-4" />
             </Link>
           </CardFooter>
         </Card>

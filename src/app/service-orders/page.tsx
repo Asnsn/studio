@@ -7,15 +7,15 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
-const exampleText = `Customer: John Doe
-Date: 2024-08-15
-Model: ZR-5000 Industrial Compressor
+const exampleText = `Cliente: João da Silva
+Data: 15/08/2024
+Modelo: Compressor Industrial ZR-5000
 
-Issue description:
-Customer reports the unit is making a loud grinding noise on startup and intermittently shuts down after 10-15 minutes of operation. Error code E-451 is displayed on the console. Visual inspection shows some oil leakage around the main gasket. The unit is critical for their production line, so a quick resolution is required.
+Descrição do problema:
+Cliente relata que a unidade está fazendo um barulho alto de moagem na inicialização e desliga intermitentemente após 10-15 minutos de operação. O código de erro E-451 é exibido no console. A inspeção visual mostra algum vazamento de óleo ao redor da junta principal. A unidade é crítica para sua linha de produção, portanto, uma resolução rápida é necessária.
 
-Actions taken:
-None yet. Scheduled for immediate diagnostics.`;
+Ações tomadas:
+Nenhuma ainda. Agendado para diagnóstico imediato.`;
 
 
 export default function ServiceOrderSummarizerPage() {
@@ -27,8 +27,8 @@ export default function ServiceOrderSummarizerPage() {
   const handleSummarize = async () => {
     if (!inputText.trim()) {
       toast({
-        title: 'Input Required',
-        description: 'Please enter a service order to summarize.',
+        title: 'Entrada Necessária',
+        description: 'Por favor, insira uma ordem de serviço para resumir.',
         variant: 'destructive',
       });
       return;
@@ -43,21 +43,21 @@ export default function ServiceOrderSummarizerPage() {
       await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API delay
       
       const placeholderSummary = {
-        problem: "Loud grinding noise on startup, intermittent shutdowns, and oil leakage.",
-        partsNeeded: "Main gasket, potentially motor bearings.",
-        urgency: "High (critical for customer's production line)."
+        problem: "Ruído alto de moagem na inicialização, paradas intermitentes e vazamento de óleo.",
+        partsNeeded: "Junta principal, potencialmente rolamentos do motor.",
+        urgency: "Alta (crítico para a linha de produção do cliente)."
       };
 
       setSummary(
-`**Problem:** ${placeholderSummary.problem}
-**Potential Parts Needed:** ${placeholderSummary.partsNeeded}
-**Urgency:** ${placeholderSummary.urgency}`
+`**Problema:** ${placeholderSummary.problem}
+**Peças Potencialmente Necessárias:** ${placeholderSummary.partsNeeded}
+**Urgência:** ${placeholderSummary.urgency}`
       );
 
     } catch (error) {
       toast({
-        title: 'Summarization Failed',
-        description: 'An error occurred while summarizing the text. Please try again.',
+        title: 'Falha ao Resumir',
+        description: 'Ocorreu um erro ao resumir o texto. Por favor, tente novamente.',
         variant: 'destructive',
       });
     } finally {
@@ -73,18 +73,18 @@ export default function ServiceOrderSummarizerPage() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle>Service Order Input</CardTitle>
+          <CardTitle>Entrada de Ordem de Serviço</CardTitle>
           <CardDescription>
-            Paste the service order text below or{' '}
+            Cole o texto da ordem de serviço abaixo ou{' '}
             <Button variant="link" onClick={fillExample} className="p-0 h-auto">
-              use an example
+              use um exemplo
             </Button>.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col gap-4">
             <Textarea
-              placeholder="Enter service order text here..."
+              placeholder="Digite o texto da ordem de serviço aqui..."
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               rows={15}
@@ -94,12 +94,12 @@ export default function ServiceOrderSummarizerPage() {
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Summarizing...
+                  Resumindo...
                 </>
               ) : (
                 <>
                   <Sparkles className="mr-2 h-4 w-4" />
-                  Summarize
+                  Resumir
                 </>
               )}
             </Button>
@@ -109,8 +109,8 @@ export default function ServiceOrderSummarizerPage() {
       
       <Card>
         <CardHeader>
-          <CardTitle>Summary</CardTitle>
-          <CardDescription>Key information extracted from the service order.</CardDescription>
+          <CardTitle>Resumo</CardTitle>
+          <CardDescription>Informações chave extraídas da ordem de serviço.</CardDescription>
         </CardHeader>
         <CardContent>
           {isLoading && (
@@ -125,7 +125,7 @@ export default function ServiceOrderSummarizerPage() {
           )}
           {!summary && !isLoading && (
             <div className="flex items-center justify-center text-center text-muted-foreground h-40">
-              <p>The summary will appear here.</p>
+              <p>O resumo aparecerá aqui.</p>
             </div>
           )}
         </CardContent>

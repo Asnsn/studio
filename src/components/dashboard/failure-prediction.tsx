@@ -20,9 +20,9 @@ export function FailurePrediction() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <AlertTriangle className="h-5 w-5 text-destructive" />
-          Maintenance Forecast
+          Previsão de Manutenção
         </CardTitle>
-        <CardDescription>Equipment needing attention soon.</CardDescription>
+        <CardDescription>Equipamentos que precisam de atenção em breve.</CardDescription>
       </CardHeader>
       <CardContent>
         {upcomingMaintenance.length > 0 ? (
@@ -37,11 +37,11 @@ export function FailurePrediction() {
                     </div>
                     <div className="text-right">
                         {isBefore(new Date(e.nextMaintenance), new Date()) ? (
-                            <p className="font-bold text-destructive">Overdue</p>
+                            <p className="font-bold text-destructive">Vencido</p>
                         ) : (
-                            <p className="font-semibold">{e.daysUntil} days</p>
+                            <p className="font-semibold">{e.daysUntil} dias</p>
                         )}
-                      <p className="text-xs text-muted-foreground">Next: {new Date(e.nextMaintenance).toLocaleDateString()}</p>
+                      <p className="text-xs text-muted-foreground">Próxima: {new Date(e.nextMaintenance).toLocaleDateString()}</p>
                     </div>
                   </div>
                 </Link>
@@ -51,7 +51,7 @@ export function FailurePrediction() {
         ) : (
           <div className="flex flex-col items-center justify-center text-center text-muted-foreground h-40">
             <Wrench className="h-8 w-8 mb-2" />
-            <p>No upcoming maintenance in the next 30 days.</p>
+            <p>Nenhuma manutenção futura nos próximos 30 dias.</p>
           </div>
         )}
       </CardContent>

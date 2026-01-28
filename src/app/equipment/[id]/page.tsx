@@ -6,6 +6,12 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Calendar, MapPin, Tag, Wrench } from 'lucide-react';
 
+const statusTranslations: Record<'Online' | 'Offline' | 'Maintenance', string> = {
+  Online: 'Online',
+  Offline: 'Offline',
+  Maintenance: 'Manutenção',
+};
+
 export default function EquipmentDetailsPage({ params }: { params: { id: string } }) {
   const equipment = equipments.find((e) => e.id === params.id);
 
@@ -30,7 +36,7 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
         <div className="md:w-1/2">
           <Image
             src={equipment.imageUrl}
-            alt={`Image of ${equipment.name}`}
+            alt={`Imagem de ${equipment.name}`}
             width={600}
             height={400}
             className="rounded-lg object-cover shadow-lg"
@@ -45,7 +51,7 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
           </div>
           <div className="flex items-center gap-4">
             <span className="text-sm font-medium">Status:</span>
-            <Badge variant={getStatusVariant(equipment.status)}>{equipment.status}</Badge>
+            <Badge variant={getStatusVariant(equipment.status)}>{statusTranslations[equipment.status]}</Badge>
           </div>
         </div>
       </div>
@@ -57,21 +63,21 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Wrench className="h-5 w-5" />
-              Maintenance
+              Manutenção
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-muted-foreground" />
               <div>
-                <p className="text-sm text-muted-foreground">Last Maintenance</p>
+                <p className="text-sm text-muted-foreground">Última Manutenção</p>
                 <p className="font-medium">{new Date(equipment.lastMaintenance).toLocaleDateString()}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-muted-foreground" />
               <div>
-                <p className="text-sm text-muted-foreground">Next Scheduled</p>
+                <p className="text-sm text-muted-foreground">Próxima Agendada</p>
                 <p className="font-medium">{new Date(equipment.nextMaintenance).toLocaleDateString()}</p>
               </div>
             </div>
@@ -81,7 +87,7 @@ export default function EquipmentDetailsPage({ params }: { params: { id: string 
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <MapPin className="h-5 w-5" />
-              Location
+              Localização
             </CardTitle>
           </CardHeader>
           <CardContent>

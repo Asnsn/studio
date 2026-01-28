@@ -16,11 +16,11 @@ import { Search } from 'lucide-react';
 import { Input } from '../ui/input';
 
 function getPageTitle(pathname: string): string {
-  if (pathname === '/') return 'Dashboard';
+  if (pathname === '/') return 'Painel';
   if (pathname.startsWith('/tickets')) return 'Tickets';
-  if (pathname.startsWith('/equipment')) return 'Equipment';
-  if (pathname.startsWith('/service-orders')) return 'Service Orders';
-  return 'Dashboard';
+  if (pathname.startsWith('/equipment')) return 'Equipamentos';
+  if (pathname.startsWith('/service-orders')) return 'Ordens de Serviço';
+  return 'Painel';
 }
 
 export function Header() {
@@ -42,7 +42,7 @@ export function Header() {
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search..."
+              placeholder="Pesquisar..."
               className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
             />
           </div>
@@ -57,12 +57,12 @@ export function Header() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+            <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuItem>Support</DropdownMenuItem>
+            <DropdownMenuItem>Configurações</DropdownMenuItem>
+            <DropdownMenuItem>Suporte</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Logout</DropdownMenuItem>
+            <DropdownMenuItem>Sair</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

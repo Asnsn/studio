@@ -10,25 +10,25 @@ export function OverviewCards() {
 
   const stats = [
     {
-      title: 'Open Tickets',
+      title: 'Tickets Abertos',
       value: openTickets,
       icon: Ticket,
       color: 'text-primary',
     },
     {
-      title: 'Equipment Online',
+      title: 'Equipamentos Online',
       value: `${equipmentOnline} / ${equipments.length}`,
       icon: Wrench,
       color: 'text-green-500',
     },
     {
-      title: 'Urgent Issues',
+      title: 'Problemas Urgentes',
       value: urgentIssues,
       icon: AlertTriangle,
       color: 'text-destructive',
     },
     {
-      title: 'Resolved Today',
+      title: 'Resolvidos Hoje',
       value: resolvedToday,
       icon: CheckCircle2,
       color: 'text-emerald-500',

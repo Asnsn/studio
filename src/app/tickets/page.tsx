@@ -33,6 +33,21 @@ import {
 type SortKey = keyof Ticket | 'customer.name';
 type SortDirection = 'asc' | 'desc';
 
+const statusTranslations: Record<Ticket['status'], string> = {
+  Open: 'Aberto',
+  'In Progress': 'Em Progresso',
+  Resolved: 'Resolvido',
+  Closed: 'Fechado',
+};
+
+const priorityTranslations: Record<Ticket['priority'], string> = {
+  Low: 'Baixa',
+  Medium: 'Média',
+  High: 'Alta',
+  Urgent: 'Urgente',
+};
+
+
 export default function TicketsPage() {
   const [tickets, setTickets] = React.useState<Ticket[]>(allTickets);
   const [filter, setFilter] = React.useState('');
@@ -134,33 +149,33 @@ export default function TicketsPage() {
       <CardContent className="p-0">
         <div className="p-4 flex items-center gap-4">
           <Input
-            placeholder="Filter tickets..."
+            placeholder="Filtrar tickets..."
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
             className="max-w-sm"
           />
           <Select value={statusFilter} onValueChange={setStatusFilter}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Filter by status" />
+              <SelectValue placeholder="Filtrar por status" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Statuses</SelectItem>
-              <SelectItem value="Open">Open</SelectItem>
-              <SelectItem value="In Progress">In Progress</SelectItem>
-              <SelectItem value="Resolved">Resolved</SelectItem>
-              <SelectItem value="Closed">Closed</SelectItem>
+              <SelectItem value="all">Todos os Status</SelectItem>
+              <SelectItem value="Open">Aberto</SelectItem>
+              <SelectItem value="In Progress">Em Progresso</SelectItem>
+              <SelectItem value="Resolved">Resolvido</SelectItem>
+              <SelectItem value="Closed">Fechado</SelectItem>
             </SelectContent>
           </Select>
           <Select value={priorityFilter} onValueChange={setPriorityFilter}>
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Filter by priority" />
+              <SelectValue placeholder="Filtrar por prioridade" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Priorities</SelectItem>
-              <SelectItem value="Low">Low</SelectItem>
-              <SelectItem value="Medium">Medium</SelectItem>
-              <SelectItem value="High">High</SelectItem>
-              <SelectItem value="Urgent">Urgent</SelectItem>
+              <SelectItem value="all">Todas as Prioridades</SelectItem>
+              <SelectItem value="Low">Baixa</SelectItem>
+              <SelectItem value="Medium">Média</SelectItem>
+              <SelectItem value="High">Alta</SelectItem>
+              <SelectItem value="Urgent">Urgente</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -168,13 +183,13 @@ export default function TicketsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead><SortableHeader sortKey="id">Ticket ID</SortableHeader></TableHead>
-                <TableHead><SortableHeader sortKey="customer.name">Customer</SortableHeader></TableHead>
-                <TableHead className="min-w-[300px]">Subject</TableHead>
+                <TableHead><SortableHeader sortKey="id">ID do Ticket</SortableHeader></TableHead>
+                <TableHead><SortableHeader sortKey="customer.name">Cliente</SortableHeader></TableHead>
+                <TableHead className="min-w-[300px]">Assunto</TableHead>
                 <TableHead><SortableHeader sortKey="status">Status</SortableHeader></TableHead>
-                <TableHead><SortableHeader sortKey="priority">Priority</SortableHeader></TableHead>
-                <TableHead><SortableHeader sortKey="createdAt">Created</SortableHeader></TableHead>
-                <TableHead>Actions</TableHead>
+                <TableHead><SortableHeader sortKey="priority">Prioridade</SortableHeader></TableHead>
+                <TableHead><SortableHeader sortKey="createdAt">Criado em</SortableHeader></TableHead>
+                <TableHead>Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -185,26 +200,26 @@ export default function TicketsPage() {
                   <TableCell>{ticket.subject}</TableCell>
                   <TableCell>
                     <Badge variant={getStatusVariant(ticket.status)} className={ticket.status === 'Resolved' ? 'bg-[#90EE90] text-black hover:bg-green-300' : ''}>
-                      {ticket.status}
+                      {statusTranslations[ticket.status]}
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant={getPriorityVariant(ticket.priority)}>{ticket.priority}</Badge>
+                    <Badge variant={getPriorityVariant(ticket.priority)}>{priorityTranslations[ticket.priority]}</Badge>
                   </TableCell>
                   <TableCell>{new Date(ticket.createdAt).toLocaleDateString()}</TableCell>
                   <TableCell>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" className="h-8 w-8 p-0">
-                          <span className="sr-only">Open menu</span>
+                          <span className="sr-only">Abrir menu</span>
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem>View Details</DropdownMenuItem>
-                        <DropdownMenuItem>Assign</DropdownMenuItem>
-                        <DropdownMenuItem>Mark as Resolved</DropdownMenuItem>
+                        <DropdownMenuLabel>Ações</DropdownMenuLabel>
+                        <DropdownMenuItem>Ver Detalhes</DropdownMenuItem>
+                        <DropdownMenuItem>Atribuir</DropdownMenuItem>
+                        <DropdownMenuItem>Marcar como Resolvido</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -215,7 +230,7 @@ export default function TicketsPage() {
         </div>
         {sortedAndFilteredTickets.length === 0 && (
           <div className="text-center text-muted-foreground p-8">
-            No tickets found.
+            Nenhum ticket encontrado.
           </div>
         )}
       </CardContent>

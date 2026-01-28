@@ -22,13 +22,13 @@ const statusData = equipments.reduce(
 
 const chartData = [
   { name: 'Online', total: statusData.Online || 0, fill: 'hsl(var(--chart-1))' },
-  { name: 'Maintenance', total: statusData.Maintenance || 0, fill: 'hsl(var(--chart-4))' },
+  { name: 'Manutenção', total: statusData.Maintenance || 0, fill: 'hsl(var(--chart-4))' },
   { name: 'Offline', total: statusData.Offline || 0, fill: 'hsl(var(--chart-3))' },
 ];
 
 const chartConfig = {
   total: {
-    label: 'Count',
+    label: 'Contagem',
   },
 } satisfies ChartConfig;
 
@@ -36,8 +36,8 @@ export function StatusChart() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Equipment Status</CardTitle>
-        <CardDescription>A summary of the current operational status of all equipment.</CardDescription>
+        <CardTitle>Status dos Equipamentos</CardTitle>
+        <CardDescription>Um resumo do status operacional atual de todos os equipamentos.</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="h-[300px]">

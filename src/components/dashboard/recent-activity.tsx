@@ -14,8 +14,8 @@ export function RecentActivity() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Activity</CardTitle>
-        <CardDescription>A log of the most recent tickets created.</CardDescription>
+        <CardTitle>Atividade Recente</CardTitle>
+        <CardDescription>Um registro dos tickets criados mais recentemente.</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
