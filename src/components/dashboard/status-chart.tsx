@@ -1,6 +1,6 @@
 'use client';
 
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
+import { Bar, BarChart, XAxis, YAxis, Tooltip } from 'recharts';
 import {
   Card,
   CardContent,
@@ -9,7 +9,8 @@ import {
   CardDescription,
 } from '@/components/ui/card';
 import { equipments } from '@/lib/data';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartTooltipContent, ChartContainer } from '@/components/ui/chart';
+import type { ChartConfig } from '@/components/ui/chart';
 
 const statusData = equipments.reduce(
   (acc, curr) => {
@@ -25,6 +26,12 @@ const chartData = [
   { name: 'Offline', total: statusData.Offline || 0, fill: 'hsl(var(--chart-3))' },
 ];
 
+const chartConfig = {
+  total: {
+    label: 'Count',
+  },
+} satisfies ChartConfig;
+
 export function StatusChart() {
   return (
     <Card>
@@ -33,31 +40,30 @@ export function StatusChart() {
         <CardDescription>A summary of the current operational status of all equipment.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="h-[300px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData}>
-              <XAxis
-                dataKey="name"
-                stroke="#888888"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                stroke="#888888"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-                tickFormatter={(value) => `${value}`}
-              />
-              <Tooltip
-                cursor={{ fill: 'hsl(var(--accent))' }}
-                content={<ChartTooltipContent hideLabel />}
-              />
-              <Bar dataKey="total" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+        <ChartContainer config={chartConfig} className="h-[300px]">
+          <BarChart accessibilityLayer data={chartData}>
+            <XAxis
+              dataKey="name"
+              stroke="#888888"
+              fontSize={12}
+              tickLine={false}
+              axisLine={false}
+            />
+            <YAxis
+              stroke="#888888"
+              fontSize={12}
+              tickLine={false}
+              axisLine={false}
+              tickFormatter={(value) => `${value}`}
+              allowDecimals={false}
+            />
+            <Tooltip
+              cursor={{ fill: 'hsl(var(--accent))' }}
+              content={<ChartTooltipContent hideLabel />}
+            />
+            <Bar dataKey="total" radius={[4, 4, 0, 0]} />
+          </BarChart>
+        </ChartContainer>
       </CardContent>
     </Card>
   );
