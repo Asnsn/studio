@@ -34,7 +34,6 @@ const loginSchema = z.object({
   password: z.string().min(1, 'A senha é obrigatória.'),
 });
 
-
 export default function LoginPage() {
   const auth = useAuth();
   const router = useRouter();
@@ -51,8 +50,8 @@ export default function LoginPage() {
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      email: 'test@example.com',
+      password: 'password123',
     },
   });
 
@@ -65,29 +64,34 @@ export default function LoginPage() {
       console.error('Error signing in', error);
       toast({
         title: 'Erro no Login',
-        description: 'Credenciais inválidas. Por favor, verifique seu email e senha.',
+        description: 'Credenciais inválidas. Se você ainda não tem uma conta, por favor, cadastre-se.',
         variant: 'destructive',
       });
     } finally {
-        setIsSubmitting(false);
+      setIsSubmitting(false);
     }
   };
-  
+
   if (loading || user) {
-    return <div className="flex justify-center items-center h-screen">Carregando...</div>;
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
   }
 
   return (
-    <div className="flex justify-center items-center h-screen bg-muted/40">
+    <div className="flex h-screen items-center justify-center bg-muted/40">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Login</CardTitle>
           <CardDescription>
-            Faça login para acessar o painel TechAssist.
+            Faça login para acessar o painel TechAssist. <br/>
+            Use <strong>test@example.com / password123</strong> ou cadastre-se.
           </CardDescription>
         </CardHeader>
         <CardContent>
-           <Form {...form}>
+          <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <FormField
                 control={form.control}
@@ -117,7 +121,7 @@ export default function LoginPage() {
               />
               <Button type="submit" className="w-full" disabled={isSubmitting}>
                 {isSubmitting ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : null}
                 Entrar
               </Button>

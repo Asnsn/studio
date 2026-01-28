@@ -5,7 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Sparkles } from 'lucide-react';
-import { Separator } from '@/components/ui/separator';
+import { summarizeServiceOrder } from '@/ai/flows/summarize-service-order';
+import AuthCheck from '@/components/auth/AuthCheck';
 
 const exampleText = `Cliente: João da Silva
 Data: 15/08/2024
@@ -36,28 +37,20 @@ export default function ServiceOrderSummarizerPage() {
     setIsLoading(true);
     setSummary('');
 
-    // AI summarization logic placeholder
     try {
-      // In a real app, you would call your AI flow here.
-      // e.g., const result = await summarizeServiceOrder({ text: inputText });
-      await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API delay
+      const result = await summarizeServiceOrder({ text: inputText });
       
-      const placeholderSummary = {
-        problem: "Ruído alto de moagem na inicialização, paradas intermitentes e vazamento de óleo.",
-        partsNeeded: "Junta principal, potencialmente rolamentos do motor.",
-        urgency: "Alta (crítico para a linha de produção do cliente)."
-      };
-
       setSummary(
-`**Problema:** ${placeholderSummary.problem}
-**Peças Potencialmente Necessárias:** ${placeholderSummary.partsNeeded}
-**Urgência:** ${placeholderSummary.urgency}`
+`**Problema:** ${result.problem}
+**Peças Potencialmente Necessárias:** ${result.partsNeeded}
+**Urgência:** ${result.urgency}`
       );
 
     } catch (error) {
+        console.error("Error summarizing:", error);
       toast({
         title: 'Falha ao Resumir',
-        description: 'Ocorreu um erro ao resumir o texto. Por favor, tente novamente.',
+        description: 'Ocorreu um erro ao resumir o texto com a IA. Por favor, tente novamente.',
         variant: 'destructive',
       });
     } finally {
@@ -70,66 +63,69 @@ export default function ServiceOrderSummarizerPage() {
   };
 
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-      <Card>
-        <CardHeader>
-          <CardTitle>Entrada de Ordem de Serviço</CardTitle>
-          <CardDescription>
-            Cole o texto da ordem de serviço abaixo ou{' '}
-            <Button variant="link" onClick={fillExample} className="p-0 h-auto">
-              use um exemplo
-            </Button>.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-col gap-4">
-            <Textarea
-              placeholder="Digite o texto da ordem de serviço aqui..."
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              rows={15}
-              className="font-code"
-            />
-            <Button onClick={handleSummarize} disabled={isLoading}>
-              {isLoading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Resumindo...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="mr-2 h-4 w-4" />
-                  Resumir
-                </>
-              )}
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-      
-      <Card>
-        <CardHeader>
-          <CardTitle>Resumo</CardTitle>
-          <CardDescription>Informações chave extraídas da ordem de serviço.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {isLoading && (
-            <div className="space-y-3">
-              <div className="h-4 bg-muted rounded animate-pulse w-1/4"></div>
-              <div className="h-4 bg-muted rounded animate-pulse w-3/4"></div>
-              <div className="h-4 bg-muted rounded animate-pulse w-full"></div>
+    <AuthCheck>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <Card>
+            <CardHeader>
+            <CardTitle>Entrada de Ordem de Serviço</CardTitle>
+            <CardDescription>
+                Cole o texto da ordem de serviço abaixo ou{' '}
+                <Button variant="link" onClick={fillExample} className="p-0 h-auto">
+                use um exemplo
+                </Button>.
+            </CardDescription>
+            </CardHeader>
+            <CardContent>
+            <div className="flex flex-col gap-4">
+                <Textarea
+                placeholder="Digite o texto da ordem de serviço aqui..."
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                rows={15}
+                className="font-code"
+                />
+                <Button onClick={handleSummarize} disabled={isLoading}>
+                {isLoading ? (
+                    <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Resumindo...
+                    </>
+                ) : (
+                    <>
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    Resumir com IA
+                    </>
+                )}
+                </Button>
             </div>
-          )}
-          {summary && !isLoading && (
-            <div className="prose prose-sm dark:prose-invert" dangerouslySetInnerHTML={{ __html: summary.replace(/\n/g, '<br />') }} />
-          )}
-          {!summary && !isLoading && (
-            <div className="flex items-center justify-center text-center text-muted-foreground h-40">
-              <p>O resumo aparecerá aqui.</p>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
+            </CardContent>
+        </Card>
+        
+        <Card>
+            <CardHeader>
+            <CardTitle>Resumo da IA</CardTitle>
+            <CardDescription>Informações chave extraídas pela inteligência artificial.</CardDescription>
+            </CardHeader>
+            <CardContent>
+            {isLoading && (
+                <div className="space-y-4 animate-pulse">
+                    <div className="h-4 bg-muted rounded w-1/4"></div>
+                    <div className="h-4 bg-muted rounded w-3/4"></div>
+                    <div className="h-4 bg-muted rounded w-full"></div>
+                    <div className="h-4 bg-muted rounded w-1/2"></div>
+                </div>
+            )}
+            {summary && !isLoading && (
+                <div className="prose prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: summary.replace(/\n/g, '<br />') }} />
+            )}
+            {!summary && !isLoading && (
+                <div className="flex items-center justify-center text-center text-muted-foreground h-40">
+                <p>O resumo gerado pela IA aparecerá aqui.</p>
+                </div>
+            )}
+            </CardContent>
+        </Card>
+        </div>
+    </AuthCheck>
   );
 }
